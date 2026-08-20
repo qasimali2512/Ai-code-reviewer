@@ -1,218 +1,211 @@
-::: {align="center"}
+<div align="center">
 
-⚡ CodeLensAI
+⚡ CodeLens AI
 
-AI-Powered Code Review, Static Analysis & Intelligent Refactoring
+AI-Powered Code Review • Static Analysis • Code Cleaning • GitHub Analysis
 
 <p>
-
-<strong>{=html}Understand your codebase. Detect issues. Review with
-AI. Clean your code. Improve with confidence.</strong>{=html}
-
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=7C3AED&center=true&vCenter=true&width=720&lines=Analyze+Code+with+Confidence;Find+Issues+Before+They+Ship;Clean%2C+Review%2C+Refactor+%26+Improve;AI-Powered+Developer+Productivity" alt="Animated typing headline" />
 </p>
 
 <p>
-
-<img src="https://img.shields.io/badge/AI-Code%20Review-7C3AED?style=for-the-badge&logo=openai&logoColor=white" alt="AI Code Review">{=html}
-<img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">{=html}
-<img src="https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React">{=html}
-<img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">{=html}
-
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/OpenAI-AI-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-Database-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
 </p>
 
 <p>
-
-<img src="https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI">{=html}
-<img src="https://img.shields.io/badge/SQLAlchemy-ORM-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy">{=html}
-<img src="https://img.shields.io/badge/Vite-Frontend%20Tooling-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">{=html}
-
+  <b>CodeLens AI</b> is a full-stack developer productivity platform that combines deterministic code analysis with AI-assisted review, cleaning, refactoring, quality scoring, project analysis, and GitHub repository workflows.
 </p>
 
-<br>{=html}
+<br />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=22&duration=2800&pause=900&color=7C3AED&center=true&vCenter=true&width=720&lines=Static+Analysis+%2B+AI+Review;Security+%2B+Complexity+Insights;GitHub+Repository+Analysis;AI-Powered+Code+Suggestions;Clean+%E2%86%92+Apply+%E2%86%92+Re-analyze" alt="Animated CodeLensAI tagline">{=html}
-:::
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:2563EB,100:06B6D4&height=140&section=header&text=Code%20Intelligence%20for%20Modern%20Developers&fontSize=25&fontColor=ffffff&animation=fadeIn&fontAlignY=38" alt="Animated CodeLens AI banner" />
 
-✨ What is CodeLensAI?
+</div>
 
-CodeLensAI is a full-stack developer tool that combines
-deterministic static analysis with AI-powered semantic code review.
+✨ Why CodeLens AI?
 
-Instead of relying only on an LLM, the platform first inspects a
-codebase using scanners, parsers, complexity checks, security rules,
-comment analysis, and project detection. An AI reviewer can then add
-higher-level reasoning, explain problems, and suggest improvements.
+Modern codebases can become difficult to understand, review, and maintain as they grow. CodeLens AI brings multiple developer workflows into one interface:
 
-The goal is simple:
-
-Give developers one place to understand code quality, discover
-issues, get AI suggestions, apply improvements, and re-check the
-result.
-
-🧠 Why combine Static Analysis + AI?
-
-Static Analysis              AI Review
-
-Fast and deterministic       Context-aware reasoning
-Rule and structure based     Understands intent and patterns
-Complexity metrics           Explains why code can be improved
-Security pattern detection   Suggests alternative implementations
-Repeatable scoring           Semantic review of maintainability
-
-Together:
-
-                 ┌─────────────────────────┐
-                 │       Source Code        │
-                 └────────────┬────────────┘
-                              │
-              ┌───────────────┴───────────────┐
-              │                               │
-      ┌───────▼────────┐             ┌────────▼────────┐
-      │ Static Engine  │             │   AI Reviewer   │
-      │                │             │                 │
-      │ Scanner        │             │ OpenAI          │
-      │ Parser         │             │ Semantic Review │
-      │ Complexity     │             │ Suggestions     │
-      │ Security       │             │ Explanations    │
-      │ Comments       │             │                 │
-      └───────┬────────┘             └────────┬────────┘
-              │                               │
-              └───────────────┬───────────────┘
-                              │
-                    ┌─────────▼─────────┐
-                    │   Review Result   │
-                    │   + Quality Score │
-                    └───────────────────┘
+┌───────────────────────────────────────────────────────────────┐
+│                         CodeLens AI                            │
+├───────────────────────────────────────────────────────────────┤
+│  Upload / GitHub Repository                                   │
+│                ↓                                              │
+│  Project & Language Detection                                 │
+│                ↓                                              │
+│  Static Analysis ────────┐                                   │
+│  Security Checks          │                                   │
+│  Complexity Analysis      ├──→ Unified Analysis               │
+│  Code Quality Rules       │                                   │
+│  Comment / Structure Scan ┘                                   │
+│                ↓                                              │
+│  Quality Score + Issues + Insights                            │
+│                ↓                                              │
+│  AI Review / Clean / Refactor                                 │
+│                ↓                                              │
+│  Review History + Downloads + Project Tracking                │
+└───────────────────────────────────────────────────────────────┘
 
 🚀 Core Features
 
-🔍 Project Analysis
+Feature
 
-Scan uploaded projects and source files.
+What it does
 
-Detect supported languages and project technologies.
+🔍 Static Code Analysis
 
-Ignore common generated/dependency directories.
-
-Aggregate project-wide metrics.
-
-🛡️ Security Analysis
-
-Detect security-related patterns using static rules.
-
-Report severity, location, and recommendations.
-
-Keep security findings separate from AI-generated findings.
-
-📊 Complexity & Quality Score
-
-Estimate code complexity.
-
-Count functions and analyzed files.
-
-Track detected issues.
-
-Calculate a deterministic 0--100 quality score.
+Scans source code for structural, quality, complexity, and security-related issues.
 
 🤖 AI Code Review
 
-Review source code with OpenAI.
-
-Identify bugs, security concerns, performance problems, duplication,
-maintainability issues, and bad practices.
-
-Return structured review findings.
-
-Generate suggested code and explain why it is better.
+Uses OpenAI-powered review workflows to explain issues and suggest improvements.
 
 🧹 Code Cleaner
 
-Clean and format supported source code.
+Applies rule-based and project-aware cleaning workflows to improve source-code quality.
 
-Validate cleaned Python code.
+♻️ Refactoring
 
-Use formatting tooling where supported.
+Helps identify and apply refactoring opportunities while preserving project intent.
 
-🔧 Apply AI Suggestions
+📊 Quality Score
 
-Map an AI suggestion back to a source file.
+Combines analysis signals into an easy-to-understand project quality view.
 
-Apply a suggested code change.
+🛡️ Security Analysis
 
-Re-analyze the project after changes.
+Detects selected security-sensitive patterns during analysis.
 
-🔄 Re-analysis
+🧩 Project Detection
 
-Analyze
-   ↓
-Find Issue
-   ↓
-AI Suggestion
-   ↓
-Apply Fix
-   ↓
-Re-analyze
-   ↓
-Compare New Result
+Detects project structure and supported source files before analysis.
 
 🐙 GitHub Analysis
 
-Accept a GitHub repository URL.
+Supports repository-based analysis workflows.
 
-Clone the repository into a temporary workspace.
+📦 ZIP / Repository Uploads
 
-Reuse the same analysis pipeline.
+Accepts project archives and processes their source files.
 
-Produce project analysis results.
+🕘 Analysis History
 
-📁 History & Project Data
+Stores previous analysis information for authenticated users.
 
-Persist users, projects, analyses, issues, and AI review findings
-through SQLAlchemy models.
+📥 Downloads
 
-Keep analysis data associated with projects.
+Provides downloadable analysis / cleaned-code workflows.
+
+⚙️ Settings
+
+Includes user-level application settings and preferences.
+
+🔐 Authentication
+
+Provides account authentication and protected application routes.
+
+🧠 Analysis Pipeline
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=transparent&height=80&text=SCAN%20%E2%86%92%20ANALYZE%20%E2%86%92%20SCORE%20%E2%86%92%20REVIEW%20%E2%86%92%20IMPROVE&fontSize=22&fontColor=7C3AED&animation=fadeIn" alt="Animated analysis pipeline" />
+
+</div>
+
+1. 📥 Ingest
+
+Code can enter the platform through project uploads or GitHub-oriented workflows.
+
+2. 🧭 Detect
+
+The backend identifies project structure, source files, and relevant programming-language information.
+
+3. 🔎 Analyze
+
+The analysis layer evaluates code using dedicated services for:
+
+parsing
+
+complexity
+
+security patterns
+
+comments / code structure
+
+language analysis
+
+project detection
+
+repository scanning
+
+4. 📊 Score
+
+Analysis results are transformed into a project-level quality score and issue summary.
+
+5. 🤖 Review
+
+The AI review service can generate contextual explanations and improvement suggestions.
+
+6. 🧹 Improve
+
+Cleaning and refactoring workflows can process the source code and produce improved output.
 
 🏗️ Architecture
 
-flowchart TD
-    A[React Frontend] --> B[FastAPI API]
-    B --> C[Project Scanner]
-    B --> D[GitHub Service]
-    C --> E[Language & Project Detection]
-    E --> F[Static Analysis Engine]
-    F --> G[Parser]
-    F --> H[Complexity Analyzer]
-    F --> I[Security Analyzer]
-    F --> J[Comment Analyzer]
-    G --> K[Analysis Service]
-    H --> K
-    I --> K
-    J --> K
-    K --> L[Quality Score]
-    B --> M[AI Reviewer]
-    M --> N[OpenAI GPT-4o-mini]
-    N --> M
-    M --> O[AI Review Issues]
-    O --> P[Review Applier]
-    P --> Q[Re-analysis Service]
-    Q --> K
-    K --> R[SQLAlchemy / Database]
-    O --> R
-    R --> A
+                         ┌──────────────────────┐
+                         │     React Frontend   │
+                         │       + Vite         │
+                         └──────────┬───────────┘
+                                    │ HTTP / JSON
+                                    ▼
+                         ┌──────────────────────┐
+                         │      FastAPI API     │
+                         │       Backend        │
+                         └──────────┬───────────┘
+                                    │
+             ┌──────────────────────┼──────────────────────┐
+             │                      │                      │
+             ▼                      ▼                      ▼
+     ┌──────────────┐      ┌────────────────┐     ┌───────────────┐
+     │   Analysis   │      │   AI Review     │     │  GitHub Flow  │
+     │   Services   │      │    OpenAI       │     │  Repository   │
+     └──────┬───────┘      └────────────────┘     └───────────────┘
+            │
+            ├──────────────┐
+            ▼              ▼
+     ┌─────────────┐  ┌───────────────┐
+     │ Rule Engine │  │ Quality Score │
+     └─────────────┘  └───────────────┘
+            │
+            ▼
+     ┌──────────────────────┐
+     │ SQLAlchemy Database  │
+     │ Users / Projects /   │
+     │ Analyses / Issues /  │
+     │ Settings / History   │
+     └──────────────────────┘
 
-🧩 Tech Stack
+🛠️ Tech Stack
 
 Frontend
 
-React
+React 19
+
+Vite
 
 React Router
 
+Axios
+
+Lucide React
+
 React Icons
 
-Vite-compatible frontend structure
-
-CSS-based page/component styling
+Modern CSS
 
 Backend
 
@@ -220,267 +213,215 @@ Python
 
 FastAPI
 
+SQLAlchemy
+
 Pydantic
 
-SQLAlchemy
+JWT authentication
 
 python-dotenv
 
-python-jose
-
-bcrypt
-
-OpenAI SDK
-
-Static Analysis
-
-Python ast
-
-Regular expressions
-
-Language-specific heuristics
-
-File/project scanning
-
-Complexity analysis
-
-Security rules
-
-Comment analysis
-
-AI
-
 OpenAI API
 
-gpt-4o-mini
+Git / repository processing
 
-Data
+ZIP / file processing
 
-SQLAlchemy ORM
+Analysis Engine
 
-Relational database configured through DATABASE_URL
+The backend is organized into focused services and analyzers, including:
 
-📂 Project Structure
+analysis_service.py
 
-ai code review/
+ai_reviewer.py
+
+ai_review_runner.py
+
+quality_score.py
+
+rule_engine.py
+
+code_cleaner.py
+
+project_cleaner.py
+
+github_cleaner.py
+
+repository_scanner.py
+
+reanalysis_service.py
+
+review_applier.py
+
+text_cleaner.py
+
+📁 Project Structure
+
+CodeLensAI/
 │
-├── app/
-│   ├── analyzer/
-│   │   ├── comments.py
-│   │   ├── complexity.py
-│   │   ├── language_analyzer.py
-│   │   ├── parser.py
-│   │   ├── project_detector.py
-│   │   ├── scanner.py
-│   │   ├── security.py
-│   │   └── web_analyzer.py
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── analysis.py
+│   │   │   ├── github.py
+│   │   │   ├── history.py
+│   │   │   ├── projects.py
+│   │   │   └── settings.py
+│   │   │
+│   │   ├── analyzer/
+│   │   │   ├── comments.py
+│   │   │   ├── complexity.py
+│   │   │   ├── language_analyzer.py
+│   │   │   ├── parser.py
+│   │   │   ├── project_detector.py
+│   │   │   ├── scanner.py
+│   │   │   ├── security.py
+│   │   │   └── web_analyzer.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── auth.py
+│   │   │   └── auth_dependency.py
+│   │   │
+│   │   ├── models/
+│   │   │   └── models.py
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── analyze.py
+│   │   │   ├── auth.py
+│   │   │   ├── clean.py
+│   │   │   ├── download.py
+│   │   │   ├── merged_analysis_history.py
+│   │   │   └── review.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── ai_reviewer.py
+│   │   │   ├── ai_review_runner.py
+│   │   │   ├── analysis_service.py
+│   │   │   ├── auth_service.py
+│   │   │   ├── code_cleaner.py
+│   │   │   ├── github_cleaner.py
+│   │   │   ├── github_service.py
+│   │   │   ├── project_cleaner.py
+│   │   │   ├── quality_score.py
+│   │   │   ├── reanalysis_service.py
+│   │   │   ├── repository_scanner.py
+│   │   │   ├── review_applier.py
+│   │   │   ├── rule_engine.py
+│   │   │   ├── text_cleaner.py
+│   │   │   ├── zip_cleaner.py
+│   │   │   └── zip_service.py
+│   │   │
+│   │   ├── database.py
+│   │   └── main.py
 │   │
-│   ├── api/
-│   │   ├── analysis.py
-│   │   ├── github.py
-│   │   ├── projects.py
-│   │   └── upload.py
-│   │
-│   ├── core/
-│   │   └── config.py
-│   │
-│   ├── models/
-│   │   └── models.py
-│   │
-│   ├── routes/
-│   │   ├── analyze.py
-│   │   ├── auth.py
-│   │   ├── clean.py
-│   │   ├── download.py
-│   │   └── review.py
-│   │
-│   ├── services/
-│   │   ├── ai_reviewer.py
-│   │   ├── analysis_service.py
-│   │   ├── auth_service.py
-│   │   ├── code_cleaner.py
-│   │   ├── github_service.py
-│   │   ├── quality_score.py
-│   │   ├── reanalysis_service.py
-│   │   ├── repository_scanner.py
-│   │   ├── review_applier.py
-│   │   └── zip_service.py
-│   │
-│   ├── database.py
-│   └── main.py
+│   └── package.json
 │
-├── src/
-│   ├── components/
-│   │   ├── Button/
-│   │   ├── CodeEditor/
-│   │   ├── Footer/
-│   │   ├── Navbar/
-│   │   └── Sidebar/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Footer/
+│   │   │   ├── Navbar/
+│   │   │   └── Sidebar/
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Analysis/
+│   │   │   ├── CodeCleaner/
+│   │   │   ├── CodeReview/
+│   │   │   ├── Dashboard/
+│   │   │   ├── GitHubAnalysis/
+│   │   │   ├── History/
+│   │   │   ├── Issues/
+│   │   │   ├── Login/
+│   │   │   ├── NewAnalysis/
+│   │   │   ├── Projects/
+│   │   │   ├── Refactoring/
+│   │   │   ├── Repository/
+│   │   │   ├── Settings/
+│   │   │   └── UploadRepository/
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── cleanerApi.js
+│   │   │   └── githubApi.js
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   │
-│   ├── pages/
-│   │   ├── Analysis/
-│   │   ├── CodeCleaner/
-│   │   ├── CodeReview/
-│   │   ├── Dashboard/
-│   │   ├── GitHubAnalysis/
-│   │   ├── Issues/
-│   │   ├── NewAnalysis/
-│   │   ├── ProjectOverview/
-│   │   ├── Projects/
-│   │   ├── Repository/
-│   │   ├── Settings/
-│   │   ├── UploadRepository/
-│   │   └── Landing Page/
-│   │
-│   ├── assets/
-│   ├── services/
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── index.html
 │
-├── .env
 ├── .gitignore
-├── requirements.txt
 └── README.md
 
-🔬 Analysis Pipeline
+Runtime-generated uploads, local databases, environment files, caches, and build output are intentionally excluded from version control.
 
-The static analysis pipeline follows a clear sequence:
+⚡ Quick Start
 
-1. Receive project
-       ↓
-2. Extract / clone repository
-       ↓
-3. Detect project type & languages
-       ↓
-4. Scan source files
-       ↓
-5. Analyze each file
-       ├── Parse structure
-       ├── Estimate complexity
-       ├── Check security rules
-       └── Inspect comments
-       ↓
-6. Aggregate project metrics
-       ↓
-7. Calculate quality score
-       ↓
-8. Store analysis
-       ↓
-9. Display results
+Prerequisites
 
-📈 Quality Score
+Make sure you have:
 
-The current project quality score is deterministic, not an
-AI-generated score.
+Python 3.11+
 
-The scoring model starts from:
+Node.js 20+
 
-100
+npm
 
-and applies penalties based on detected problems.
+Git
 
-Conceptually:
-
-Quality Score
-    =
-100
-- Security Penalty
-- Complexity Penalty
-- General Issue Penalty
-
-The score is finally constrained to the range:
-
-0 ───────────────────────────── 100
-Poor                           Excellent
-
-This makes the main project score repeatable for the same analyzed
-codebase.
-
-Important: the AI review has its own qualitative assessment. It
-should not be confused with the deterministic 0--100 project quality
-score.
-
-🤖 AI Review Pipeline
-
-Source Code
-    ↓
-AI Review Prompt
-    ↓
-OpenAI API
-    ↓
-GPT-4o-mini
-    ↓
-Structured JSON
-    ↓
-Validation
-    ↓
-AI Review Issues
-    ↓
-Suggested Fix
-    ↓
-Apply Suggestion
-    ↓
-Re-analysis
-
-AI findings can contain:
-
-Category
-
-Severity
-
-Line number
-
-Title
-
-Problem
-
-Reason
-
-Current code
-
-Suggested code
-
-Why the suggestion is better
-
-⚙️ Installation
+An OpenAI API key for AI-powered review features
 
 1. Clone the repository
 
-git clone <your-repository-url>
-cd "ai code review"
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd CodeLensAI
 
-2. Create a Python virtual environment
+2. Create and activate the Python environment
 
 Windows
+
+cd backend
 
 python -m venv venv
 venv\Scripts\activate
 
 macOS / Linux
 
+cd backend
+
 python3 -m venv venv
 source venv/bin/activate
 
 3. Install backend dependencies
 
+If your project already contains a requirements.txt, run:
+
 pip install -r requirements.txt
+
+If the dependency file is not yet present, install the project's required packages according to the backend imports and then freeze the working environment:
+
+pip freeze > requirements.txt
 
 4. Configure environment variables
 
-Create a .env file:
+Create:
+
+backend/.env
+
+Example:
 
 OPENAI_API_KEY=your_openai_api_key
-DATABASE_URL=sqlite:///./codelensai.db
+DATABASE_URL=sqlite:///./codelens.db
+SECRET_KEY=replace_with_a_long_random_secret
 
-Never commit real API keys or secrets to Git.
+Never commit real API keys, tokens, passwords, or secrets.
 
 5. Start the backend
 
-From the project root:
+From backend/:
 
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8000
 
 Backend:
 
@@ -490,213 +431,382 @@ FastAPI documentation:
 
 http://127.0.0.1:8000/docs
 
-💻 Frontend Setup
+6. Start the frontend
 
-The uploaded project snapshot contains the React source tree but does
-not include a package.json. Before running the frontend,
-create/restore the project's frontend package configuration and install
-its dependencies.
+Open a second terminal:
 
-Typical development dependencies include:
-
+cd frontend
 npm install
 npm run dev
 
-The frontend is designed around:
+Vite will show the local frontend URL in the terminal.
 
-React
+7. Production build
 
-React Router
-
-React Icons
-
-Vite
+cd frontend
+npm run build
+npm run preview
 
 🔐 Environment Variables
 
-Variable                                  Required Purpose
+Keep secrets outside Git.
 
-OPENAI_API_KEY                 Yes for AI review OpenAI authentication
+Recommended .env pattern:
 
-DATABASE_URL                                 Yes SQLAlchemy database
-connection
+# AI
+OPENAI_API_KEY=
 
-Example:
+# Application
+SECRET_KEY=
 
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
-DATABASE_URL=sqlite:///./codelensai.db
-SECRET_KEY=change-this-in-production
+# Database
+DATABASE_URL=
 
-🔒 Security Notes
+# Optional GitHub integration
+GITHUB_TOKEN=
 
-For production deployment:
+Use .env.example as a safe template if you decide to add one to the repository.
 
-Never commit .env.
+🔄 Typical User Flow
 
-Never expose OPENAI_API_KEY to the React frontend.
-
-Use a strong secret key.
-
-Validate uploaded ZIP files.
-
-Keep temporary extraction directories isolated.
-
-Restrict file paths when applying code changes.
-
-Use proper password hashing.
-
-Add authentication/authorization checks to protected APIs.
-
-Configure production CORS explicitly.
-
-Add rate limiting for AI endpoints.
-
-Log errors without leaking secrets.
+                    ┌───────────────┐
+                    │  Create/Login │
+                    └───────┬───────┘
+                            ↓
+                    ┌───────────────┐
+                    │   Dashboard   │
+                    └───────┬───────┘
+                            ↓
+             ┌──────────────┴──────────────┐
+             ↓                             ↓
+      Upload Repository              GitHub Repository
+             │                             │
+             └──────────────┬──────────────┘
+                            ↓
+                    ┌───────────────┐
+                    │    Analyze    │
+                    └───────┬───────┘
+                            ↓
+             ┌──────────────┼──────────────┐
+             ↓              ↓              ↓
+          Issues         Quality         Security
+                          Score           Checks
+             └──────────────┼──────────────┘
+                            ↓
+                   ┌─────────────────┐
+                   │   AI Review     │
+                   └────────┬────────┘
+                            ↓
+              ┌─────────────┼─────────────┐
+              ↓             ↓             ↓
+           Clean         Refactor      Re-analyze
+              └─────────────┼─────────────┘
+                            ↓
+                    ┌───────────────┐
+                    │ Improved Code │
+                    └───────────────┘
 
 🧪 Development Workflow
 
-┌──────────────┐
-│ Upload/Repo  │
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│   Analyze    │
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│ Review Issues│
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│   AI Review  │
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│ Apply Fix    │
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│ Re-analyze   │
-└──────────────┘
+A recommended development cycle:
 
-🧱 Key Backend Modules
+Create Feature
+     ↓
+Run Frontend + Backend
+     ↓
+Test API / UI
+     ↓
+Run Analysis
+     ↓
+Verify Quality Score
+     ↓
+Test AI Review
+     ↓
+Test Cleaner / Refactoring
+     ↓
+Check History + Downloads
+     ↓
+Build Frontend
+     ↓
+Commit
+     ↓
+Push to GitHub
 
-Module                    Responsibility
+Before pushing:
 
-main.py                 FastAPI application entry point
-database.py             Database engine/session
-models.py               SQLAlchemy models
-scanner.py              Source-file discovery
-project_detector.py     Language/framework detection
-parser.py               Code structure analysis
-complexity.py           Complexity estimation
-security.py             Security pattern detection
-comments.py             Comment/TODO analysis
-language_analyzer.py    Language-specific analyzer routing
-analysis_service.py     End-to-end static analysis
-quality_score.py        Deterministic score calculation
-ai_reviewer.py          OpenAI-powered review
-review_applier.py       Applies AI suggestions
-reanalysis_service.py   Runs analysis again after changes
-code_cleaner.py         Code cleaning/formatting
-github_service.py       GitHub repository handling
-zip_service.py          ZIP handling
-auth_service.py         Authentication logic
+git status
+git diff
 
-🎯 Design Philosophy
+Then:
 
-CodeLensAI follows three principles:
+git add .
+git commit -m "feat: improve code analysis workflow"
+git push
 
-01 --- Deterministic first
+🛡️ Security Notes
 
-Use traditional analysis for measurable signals such as:
+CodeLens AI processes source-code files, repository data, and AI-related configuration. Follow these rules:
+
+Never commit .env.
+
+Never hard-code API keys.
+
+Never commit user-uploaded repositories.
+
+Never commit local databases.
+
+Validate uploaded archives before processing.
+
+Restrict file types and upload sizes in production.
+
+Keep authentication secrets server-side.
+
+Avoid logging sensitive source code or credentials.
+
+Review GitHub token permissions before enabling repository access.
+
+Use HTTPS in production.
+
+📈 Quality Philosophy
+
+CodeLens AI separates deterministic analysis from AI assistance.
+
+Deterministic layer
+
+Used for repeatable checks such as:
+
+code structure
+
+parsing
 
 complexity
 
-file counts
-
 security patterns
 
-structural findings
+language detection
 
-02 --- AI where reasoning matters
+rule-based cleanup
 
-Use an LLM for:
+project scanning
 
-contextual review
+AI layer
 
-explanation
+Used for higher-level reasoning such as:
 
-maintainability feedback
+explaining issues
 
-suggested improvements
+reviewing code quality
 
-03 --- Verify after fixing
+generating contextual suggestions
 
-A suggestion is not considered the end of the workflow.
+assisting refactoring decisions
 
-Detect → Explain → Fix → Re-analyze
+This separation helps keep automated checks predictable while using AI where contextual reasoning is valuable.
 
-🗺️ Future Improvements
+🧩 Main Backend Modules
 
-Potential production enhancements:
+analyzer/
 
-Complete frontend package configuration
+Responsible for understanding source code and project structure.
 
-Strong JWT/session authentication
+services/
 
-Role-based access control
+Contains the main application logic, including analysis, AI review, cleaning, refactoring, GitHub workflows, scoring, and repository processing.
 
-More language parsers
+routes/
 
-AST-based JavaScript/TypeScript analysis
+Contains API endpoints for authentication, analysis, cleaning, downloads, and reviews.
 
-More security rules
+api/
 
-Test coverage analysis
+Provides additional API modules for analysis, projects, history, GitHub workflows, and settings.
 
-GitHub OAuth integration
+models/
 
-Pull-request review automation
+Contains SQLAlchemy database models.
 
-Diff-based AI review
+🎨 Frontend Pages
 
-Score history and trend charts
+The React application contains dedicated experiences for:
 
-Background analysis jobs
+Landing page
 
-Redis/Celery-style task processing
+Product
 
-Docker deployment
+Features
 
-CI/CD integration
+How It Works
 
-Automated regression tests
+Pricing
 
-🌟 Project Vision
+Contact
 
-CodeLensAI aims to move code review from:
+Login
 
-"Find something wrong."
+Signup
 
-to:
+Dashboard
 
-"Find it → Explain it → Fix it → Verify it."
+Projects
 
-That combination of static analysis, AI reasoning, code
-transformation, and re-analysis is the core idea behind the platform.
+New Analysis
 
-::: {align="center"}
+GitHub Analysis
 
-⚡ CodeLensAI
+Code Cleaner
 
-AI-powered visibility for modern codebases.
+Code Review
 
-<p>
+Analysis Overview
 
-<sub>{=html}Built with React • FastAPI • SQLAlchemy •
-OpenAI</sub>{=html}
+Analysis Issues
 
-</p>
+AI Review
 
-:::
+Refactoring
+
+Project Overview
+
+Repository
+
+History
+
+Downloads
+
+Settings
+
+The application uses React Router to organize these workflows into a single-page application.
+
+🌐 API Development
+
+The FastAPI application exposes interactive API documentation during development.
+
+Start the backend:
+
+uvicorn app.main:app --reload --port 8000
+
+Then open:
+
+http://127.0.0.1:8000/docs
+
+Use the Swagger UI to inspect available endpoints, request schemas, and responses.
+
+🐙 GitHub Integration
+
+The project contains GitHub-specific API and service layers for repository-oriented workflows.
+
+Typical flow:
+
+GitHub Repository
+       ↓
+Repository Fetch / Scan
+       ↓
+Project Detection
+       ↓
+Source Analysis
+       ↓
+Issues + Quality Score
+       ↓
+AI Review / Cleaning
+
+For production use, configure GitHub credentials through environment variables rather than hard-coding them.
+
+📦 Upload & Processing
+
+Uploaded projects should be treated as untrusted input.
+
+The application contains dedicated services for:
+
+ZIP handling
+
+repository scanning
+
+project cleaning
+
+GitHub cleaning
+
+code cleaning
+
+file processing
+
+Keep generated upload data outside Git using the included .gitignore.
+
+🧭 Roadmap
+
+Potential future improvements:
+
+Add automated backend test coverage
+
+Add frontend component tests
+
+Add CI/CD with GitHub Actions
+
+Add Docker / Docker Compose support
+
+Add PostgreSQL production configuration
+
+Add background job processing for large repositories
+
+Add richer language-specific analyzers
+
+Add configurable analysis rules
+
+Add team / organization workspaces
+
+Add pull-request review automation
+
+Add repository comparison
+
+Add historical quality-score charts
+
+Add downloadable professional reports
+
+Add production observability and structured logging
+
+🤝 Contributing
+
+Fork the repository.
+
+Create a feature branch.
+
+git checkout -b feature/your-feature
+
+Make your changes.
+
+Test frontend and backend behavior.
+
+Review the diff.
+
+git diff
+
+Commit your changes.
+
+git commit -m "feat: add your feature"
+
+Push the branch.
+
+git push origin feature/your-feature
+
+Open a Pull Request.
+
+📄 License
+
+Add the project's chosen license here before publishing publicly.
+
+Example:
+
+MIT License
+
+Do not claim a license that has not been selected for the project.
+
+👨‍💻 Project
+
+CodeLens AI
+
+Analyze smarter. Review faster. Ship cleaner code.
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:2563EB,100:7C3AED&height=120&section=footer&animation=fadeIn" alt="Animated footer" />
+
+</div>
