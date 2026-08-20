@@ -1,0 +1,37 @@
+/* =========================================================
+   GLOBAL SCROLLBAR HIDDEN
+   Page still scrolls with mouse wheel
+========================================================= */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Chrome / Edge / Safari */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* Any application page */
+.history-page,
+.history-main {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.history-page::-webkit-scrollbar,
+.history-main::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
