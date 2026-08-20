@@ -13,7 +13,7 @@ import "./Sidebar.css";
 
 
 const API_BASE_URL =
-  "http://127.0.0.1:8000";
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 
 /* =========================================
@@ -559,14 +559,6 @@ function Sidebar() {
         );
 
 
-      case "cleaner":
-
-        return (
-          pathname ===
-          "/code-cleaner"
-        );
-
-
       case "downloads":
 
         return (
@@ -592,7 +584,7 @@ function Sidebar() {
 
   /* =========================================
      GO TO LATEST ANALYSIS
-     
+
      AI Review and Refactoring need a
      specific analysis ID.
   ========================================= */
@@ -609,7 +601,9 @@ function Sidebar() {
               headers: {
                 Authorization:
                   `Bearer ${localStorage.getItem("access_token") || ""}`,
-                Accept: "application/json",
+
+                Accept:
+                  "application/json",
               },
             }
           );
@@ -722,13 +716,6 @@ function Sidebar() {
       icon: "refactor",
       label: "Refactoring",
       dynamicLatestAnalysis: true,
-    },
-
-    {
-      key: "cleaner",
-      to: "/code-cleaner",
-      icon: "code",
-      label: "Code Cleaner",
     },
 
     {
@@ -884,11 +871,14 @@ function Sidebar() {
         {navigation.map(
           (item) =>
             item.dynamicLatestAnalysis ? (
+
               <button
                 key={item.key}
                 type="button"
                 onClick={() =>
-                  goToLatestAnalysis("refactoring")
+                  goToLatestAnalysis(
+                    "refactoring"
+                  )
                 }
                 className={
                   `nav-item ${
@@ -898,10 +888,19 @@ function Sidebar() {
                   }`
                 }
               >
-                <Icon name={item.icon} />
-                <span>{item.label}</span>
+
+                <Icon
+                  name={item.icon}
+                />
+
+                <span>
+                  {item.label}
+                </span>
+
               </button>
+
             ) : (
+
               <Link
                 key={item.key}
                 to={item.to}
@@ -913,12 +912,19 @@ function Sidebar() {
                   }`
                 }
               >
-                <Icon name={item.icon} />
-                <span>{item.label}</span>
+
+                <Icon
+                  name={item.icon}
+                />
+
+                <span>
+                  {item.label}
+                </span>
+
               </Link>
+
             )
         )}
-
 
       </nav>
 

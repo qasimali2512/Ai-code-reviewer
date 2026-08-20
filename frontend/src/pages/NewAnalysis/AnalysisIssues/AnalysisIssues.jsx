@@ -329,7 +329,7 @@ function AnalysisIssues() {
 
 
         const response = await fetch(
-          `http://127.0.0.1:8000/api/analyses/${analysisId}/issues`
+          `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"}/api/analyses/${analysisId}/issues`
         );
 
 

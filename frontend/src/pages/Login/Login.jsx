@@ -30,13 +30,18 @@ function Login() {
     setLoading(true);
 
     try {
+      const API_BASE_URL =
+        import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+
       const response = await fetch(
-        "http://127.0.0.1:8000/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: "POST",
+
           headers: {
             "Content-Type": "application/json",
           },
+
           body: JSON.stringify({
             email: formData.email,
             password: formData.password,
@@ -47,10 +52,15 @@ function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || "Login failed.");
+        throw new Error(
+          data.detail || "Login failed."
+        );
       }
 
-      localStorage.setItem("access_token", data.token);
+      localStorage.setItem(
+        "access_token",
+        data.token
+      );
 
       localStorage.setItem(
         "user",
