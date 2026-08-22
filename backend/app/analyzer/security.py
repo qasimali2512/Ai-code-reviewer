@@ -1,4 +1,6 @@
 import re
+import io
+import tokenize
 from pathlib import Path
 
 
@@ -421,6 +423,123 @@ def scan_hardcoded_secrets(
 # PYTHON SECURITY
 # =========================================================
 
+def _mask_comments_and_strings(
+    source: str,
+) -> str:
+    """
+    Return a copy of `source` where the CONTENTS of Python
+    comments and string/docstring literals are blanked out
+    with spaces — same length, same line/column layout as
+    the original — so regex security checks only ever match
+    REAL executable code.
+
+    WHY THIS EXISTS:
+
+    Without this, a docstring like:
+
+        \"\"\"Run a Git command safely without shell=True.\"\"\"
+
+    gets flagged as a real `shell=True` vulnerability, even
+    though it's explaining the opposite. And when this
+    project analyzes its OWN source code, the regex pattern
+    used to detect eval()/exec() calls — which necessarily
+    contains the literal text "exec(" — matches itself and
+    reports a false "dangerous dynamic execution" issue on
+    its own definition.
+
+    Real vulnerable code is never written inside a comment or
+    a string literal, so blanking them out only removes false
+    positives — it can never hide a genuine issue.
+
+    Because the returned string is the exact same length and
+    line layout as the input, `get_line_number(source, offset)`
+    still works correctly against the ORIGINAL source.
+    """
+
+    try:
+
+        tokens = tokenize.generate_tokens(
+            io.StringIO(source).readline
+        )
+
+        line_chars = [
+            list(line)
+            for line in source.splitlines(keepends=True)
+        ]
+
+        def _blank(row, col_start, col_end):
+
+            line = line_chars[row]
+
+            for col in range(
+                col_start,
+                min(col_end, len(line)),
+            ):
+
+                if line[col] != "\n":
+                    line[col] = " "
+
+        for tok in tokens:
+
+            if tok.type not in (
+                tokenize.COMMENT,
+                tokenize.STRING,
+            ):
+                continue
+
+            start_row, start_col = tok.start
+            end_row, end_col = tok.end
+
+            start_row -= 1
+            end_row -= 1
+
+            if start_row == end_row:
+
+                _blank(
+                    start_row,
+                    start_col,
+                    end_col,
+                )
+
+            else:
+
+                _blank(
+                    start_row,
+                    start_col,
+                    len(line_chars[start_row]),
+                )
+
+                for row in range(
+                    start_row + 1,
+                    end_row,
+                ):
+
+                    _blank(
+                        row,
+                        0,
+                        len(line_chars[row]),
+                    )
+
+                _blank(
+                    end_row,
+                    0,
+                    end_col,
+                )
+
+        return "".join(
+            "".join(line)
+            for line in line_chars
+        )
+
+    except Exception:
+
+        # tokenize can fail on syntactically broken /
+        # partial source — fall back to the raw source
+        # instead of crashing the whole analysis.
+
+        return source
+
+
 def scan_python_security(
     source: str,
     language: str,
@@ -430,6 +549,26 @@ def scan_python_security(
     """
 
     issues = []
+
+    # =====================================================
+    # Match against a MASKED copy of the source where the
+    # contents of comments and string/docstring literals are
+    # blanked out (same length/layout, so line numbers still
+    # line up perfectly).
+    #
+    # WHY: without this, a docstring that explains
+    # "runs safely without shell=True" gets flagged as if it
+    # WERE a real shell=True call, and — when this project
+    # analyzes its own source — this very regex definition
+    # (which contains the literal text "exec(") flags itself
+    # as dangerous dynamic execution. Real vulnerable code is
+    # never written inside a comment or string, so masking
+    # them out only removes false positives.
+    # =====================================================
+
+    search_source = _mask_comments_and_strings(
+        source
+    )
 
     patterns = [
 
@@ -521,7 +660,7 @@ def scan_python_security(
 
         for match in re.finditer(
             pattern,
-            source,
+            search_source,
             re.IGNORECASE,
         ):
 

@@ -57,6 +57,14 @@ from app.routes.review import (
     router as review_router,
 )
 
+from app.routes.static_fix import (
+    router as static_fix_router,
+)
+
+from app.routes.complexity_fix import (
+    router as complexity_fix_router,
+)
+
 from app.api.analysis import (
     router as analysis_router,
 )
@@ -361,6 +369,49 @@ def run_lightweight_migrations() -> None:
                     )
 
 
+        # =================================================
+        # ISSUES TABLE
+        #
+        # Adds a "status" column so static issues can be
+        # marked resolved / ignored, instead of only ever
+        # being a frozen read-only list.
+        # =================================================
+
+        if "issues" in table_names:
+
+            issue_columns = {
+                column["name"]
+                for column in inspector.get_columns(
+                    "issues"
+                )
+            }
+
+            if "status" not in issue_columns:
+
+                with engine.begin() as connection:
+
+                    connection.execute(
+                        text(
+                            "ALTER TABLE issues "
+                            "ADD COLUMN status "
+                            "VARCHAR(30) "
+                            "DEFAULT 'open'"
+                        )
+                    )
+
+                    connection.execute(
+                        text(
+                            "UPDATE issues "
+                            "SET status = 'open' "
+                            "WHERE status IS NULL"
+                        )
+                    )
+
+                print(
+                    "Migration applied: "
+                    "issues.status"
+                )
+
     except Exception as error:
 
         # -------------------------------------------------
@@ -491,6 +542,34 @@ app.include_router(
 
 app.include_router(
     review_router
+)
+
+
+# ---------------------------------------------------------
+# Static Issue AI Fix
+#
+# static_fix_router already defines its own
+# prefix="/api/static-issues"
+#
+# Therefore DO NOT add another prefix here.
+# ---------------------------------------------------------
+
+app.include_router(
+    static_fix_router
+)
+
+
+# ---------------------------------------------------------
+# Complexity Reducer
+#
+# complexity_fix_router already defines its own
+# prefix="/api/complexity"
+#
+# Therefore DO NOT add another prefix here.
+# ---------------------------------------------------------
+
+app.include_router(
+    complexity_fix_router
 )
 
 

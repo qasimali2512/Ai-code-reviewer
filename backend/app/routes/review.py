@@ -840,6 +840,66 @@ def apply_file_review(
         )
 
     # =====================================================
+    # 10b. SYNC THE ANALYSIS THE USER IS CURRENTLY VIEWING
+    #
+    # reanalyze_project() above always creates a brand-new
+    # Analysis row (kept for History). But the AI Review /
+    # Issues pages the user is looking at right now still
+    # point at the ORIGINAL analysis_id, and that row's
+    # score/stats never changed — which is why the score
+    # looked "stuck" after accepting a fix, even on refresh.
+    #
+    # Mirror the fresh numbers onto the original analysis
+    # too, and drop the issue that was just fixed from its
+    # static issue list, so it's marked solved immediately
+    # instead of sitting there forever.
+    # =====================================================
+
+    if isinstance(reanalysis, dict) and reanalysis.get("success"):
+
+        analysis.score = reanalysis.get(
+            "score", analysis.score
+        )
+
+        analysis.files_analyzed = reanalysis.get(
+            "files_analyzed", analysis.files_analyzed
+        )
+
+        analysis.total_functions = reanalysis.get(
+            "total_functions", analysis.total_functions
+        )
+
+        analysis.complexity = reanalysis.get(
+            "complexity", analysis.complexity
+        )
+
+        analysis.security_issues = reanalysis.get(
+            "security_issues", analysis.security_issues
+        )
+
+        resolved_issue_query = db.query(Issue).filter(
+            Issue.analysis_id == analysis.id,
+            Issue.file_path == review_issue.file_path,
+            Issue.status == "open",
+        )
+
+        if review_issue.line is not None:
+            resolved_issue_query = resolved_issue_query.filter(
+                Issue.line_number == review_issue.line
+            )
+
+        # Marked "resolved" instead of deleted, so the fix
+        # still shows up (as solved) rather than vanishing
+        # without a trace.
+        resolved_issue_query.update(
+            {"status": "resolved"},
+            synchronize_session=False,
+        )
+
+        db.commit()
+        db.refresh(analysis)
+
+    # =====================================================
     # 11. RESPONSE
     # =====================================================
 
@@ -862,6 +922,10 @@ def apply_file_review(
         "upload_id": (
             resolved_upload_id
         ),
+
+        # Score of the analysis the user is currently
+        # viewing, now kept in sync (see 10b above).
+        "score": analysis.score,
 
         "file": result.get(
             "file"

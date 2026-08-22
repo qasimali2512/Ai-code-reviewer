@@ -212,7 +212,8 @@ def _run_cleaner(
     try:
 
         result = clean_file(
-            str(path)
+            str(path),
+            use_external=False,
         )
 
     except Exception as exc:

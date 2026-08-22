@@ -335,6 +335,23 @@ class Issue(Base):
         nullable=True,
     )
 
+    # ---------------------------------------------------
+    # STATUS
+    #
+    # "open"     -> still present, not yet handled.
+    # "resolved" -> user marked it fixed/handled manually,
+    #               or it was auto-removed because an AI
+    #               suggestion fixed the same file/line.
+    # "ignored"  -> user chose to dismiss it (false
+    #               positive, won't fix, etc).
+    # ---------------------------------------------------
+
+    status: Mapped[str] = mapped_column(
+        String(30),
+        default="open",
+        nullable=False,
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.utcnow,

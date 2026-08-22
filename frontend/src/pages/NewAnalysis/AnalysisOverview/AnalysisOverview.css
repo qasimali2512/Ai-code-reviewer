@@ -569,8 +569,8 @@
 .completed-badge {
   position: absolute;
 
-  top: 365px;
-  right: 36px;
+  top: 302px;
+  right: 40px;
 
   z-index: 5;
 
@@ -936,6 +936,151 @@
 
   font-size: 25px;
 }
+
+/* COMPLEXITY REDUCE CARD */
+
+.complexity-reduce-card {
+  grid-column: 1 / -1;
+
+  margin-top: 4px;
+
+  padding: 18px 20px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(24, 213, 223, 0.2);
+
+  background: rgba(24, 213, 223, 0.05);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  flex-wrap: wrap;
+}
+
+.complexity-reduce-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.complexity-reduce-text span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #18d3df;
+}
+
+.complexity-reduce-text p {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #a9bfce;
+  line-height: 1.5;
+}
+
+.reduce-complexity-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #18d3df, #9c7cff);
+  color: #06131c;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reduce-complexity-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(24, 213, 223, 0.35);
+  transform: translateY(-1px);
+}
+
+.reduce-complexity-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ai-fix-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: ai-fix-spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes ai-fix-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.complexity-result {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(45, 212, 133, 0.1);
+  border: 1px solid rgba(45, 212, 133, 0.3);
+  color: #e4eef3;
+  font-size: 12.5px;
+}
+
+.complexity-result p {
+  margin: 0;
+}
+
+.complexity-result.error {
+  background: rgba(255, 92, 92, 0.08);
+  border-color: rgba(255, 92, 92, 0.3);
+  color: #ff8a8a;
+}
+
+.complexity-file-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.complexity-file-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+}
+
+.complexity-file-list .file-path {
+  color: #a9bfce;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.complexity-file-list .file-ok .file-outcome {
+  color: #2dd485;
+  white-space: nowrap;
+}
+
+.complexity-file-list .file-fail .file-outcome {
+  color: #ff9a6a;
+  text-align: right;
+}
+
 
 .mini-line {
   position: absolute;

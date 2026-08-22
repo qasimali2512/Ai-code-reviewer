@@ -353,6 +353,11 @@ def get_analysis_issues(
                     issue.recommendation
                 ),
 
+                "status": (
+                    issue.status
+                    or "open"
+                ),
+
                 "created_at": (
                     issue.created_at
                 ),

@@ -17,6 +17,11 @@
     sans-serif;
 }
 
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
 .cleaner-main {
   margin-left: 274px;
   width: calc(100% - 274px);
@@ -24,6 +29,11 @@
   padding: 42px 38px 70px;
   box-sizing: border-box;
 }
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
 
 .cleaner-header {
   display: flex;
@@ -68,6 +78,11 @@
   white-space: nowrap;
 }
 
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
 .cleaner-alert {
   display: flex;
   align-items: center;
@@ -90,6 +105,11 @@
   border: 1px solid rgba(240,100,110,.25);
 }
 
+
+/* =========================================================
+   WORKSPACE
+   ========================================================= */
+
 .cleaner-workspace {
   display: grid;
   grid-template-columns:
@@ -98,6 +118,11 @@
   gap: 22px;
   align-items: start;
 }
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
 
 .cleaner-card,
 .cleaner-rules-card,
@@ -117,6 +142,11 @@
 .cleaner-card {
   padding: 25px;
 }
+
+
+/* =========================================================
+   TABS
+   ========================================================= */
 
 .cleaner-tabs {
   display: grid;
@@ -151,6 +181,11 @@
     rgba(78,220,225,.18);
 }
 
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
 .cleaner-form {
   display: flex;
   flex-direction: column;
@@ -168,6 +203,11 @@
   color: #718795;
   font-weight: 500;
 }
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
 
 .cleaner-input {
   height: 54px;
@@ -216,6 +256,11 @@
   border-color: rgba(82,218,225,.65);
 }
 
+
+/* =========================================================
+   LABEL ROW
+   ========================================================= */
+
 .label-row {
   display: flex;
   justify-content: space-between;
@@ -231,6 +276,11 @@
   font-size: 11px;
   outline: none;
 }
+
+
+/* =========================================================
+   CODE EDITOR
+   ========================================================= */
 
 .code-editor {
   width: 100%;
@@ -256,6 +306,11 @@
     0 0 0 3px
     rgba(82,218,225,.06);
 }
+
+
+/* =========================================================
+   DROP ZONE
+   ========================================================= */
 
 .drop-zone {
   min-height: 190px;
@@ -292,6 +347,11 @@
   display: none;
 }
 
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
 .cleaner-primary {
   height: 52px;
   margin-top: 9px;
@@ -322,6 +382,11 @@
   box-shadow: none;
 }
 
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
 .spin {
   animation:
     cleanerSpin .8s linear infinite;
@@ -332,6 +397,11 @@
     transform: rotate(360deg);
   }
 }
+
+
+/* =========================================================
+   RULES CARD
+   ========================================================= */
 
 .cleaner-rules-card {
   padding: 21px;
@@ -366,6 +436,11 @@
   font-size: 10px;
 }
 
+
+/* =========================================================
+   RULE ITEMS
+   ========================================================= */
+
 .rule-item {
   display: flex;
   align-items: center;
@@ -382,10 +457,20 @@
   color: #5edbe1;
 }
 
+
+/* =========================================================
+   RESULT CARD
+   ========================================================= */
+
 .cleaner-result-card {
   margin-top: 22px;
   padding: 25px;
 }
+
+
+/* =========================================================
+   RESULT HEADER
+   ========================================================= */
 
 .result-header {
   display: flex;
@@ -407,6 +492,17 @@
   font-size: 18px;
 }
 
+.result-changes-summary {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8fa5b3;
+}
+
+
+/* =========================================================
+   RESULT STATS
+   ========================================================= */
+
 .result-stats {
   display: flex;
   align-items: center;
@@ -419,6 +515,11 @@
   color: #68dce3;
   font-size: 22px;
 }
+
+
+/* =========================================================
+   DOWNLOAD BUTTON
+   ========================================================= */
 
 .cleaner-result-download {
   border: 1px solid
@@ -443,26 +544,75 @@
     rgba(82,218,225,.45);
 }
 
+
+/* =========================================================
+   BEFORE / AFTER COMPARISON
+   ========================================================= */
+
+/*
+   IMPORTANT:
+   Both columns use exactly the same flex value.
+   Long code cannot make one column smaller.
+*/
+
 .code-comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+  box-sizing: border-box !important;
 }
 
+
+/* Both Before and After containers */
 .code-comparison > div {
-  min-width: 0;
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
+
+/* Explicitly force both sides to equal */
+.code-comparison > div:first-child,
+.code-comparison > div:last-child {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+
+/* Before / After heading */
 .code-comparison h3 {
+  width: 100% !important;
   margin: 0 0 8px;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
   color: #d9e6eb;
   font-size: 11px;
 }
 
+
+/* Code boxes */
 .code-comparison pre {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   min-height: 260px;
   max-height: 520px;
-  overflow: auto;
+  flex: 1 1 auto !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
   margin: 0;
   padding: 15px;
   border: 1px solid
@@ -475,9 +625,14 @@
     Consolas,
     "Courier New",
     monospace;
-  white-space: pre-wrap;
-  word-break: break-word;
+  white-space: pre !important;
+  overflow-wrap: normal;
 }
+
+
+/* =========================================================
+   TABLET — 1000px
+   ========================================================= */
 
 @media (max-width: 1000px) {
 
@@ -491,6 +646,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================
+   MOBILE — 760px
+   ========================================================= */
 
 @media (max-width: 760px) {
 
@@ -509,8 +669,27 @@
       repeat(2, 1fr);
   }
 
+
+  /* Stack Before and After on mobile */
   .code-comparison {
-    grid-template-columns: 1fr;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 14px !important;
+  }
+
+  .code-comparison > div,
+  .code-comparison > div:first-child,
+  .code-comparison > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  .code-comparison pre {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   .result-header {
@@ -522,6 +701,11 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* =========================================================
+   SMALL MOBILE — 500px
+   ========================================================= */
 
 @media (max-width: 500px) {
 
@@ -537,5 +721,57 @@
   .cleaner-tabs {
     grid-template-columns:
       1fr 1fr;
+  }
+
+  .code-comparison {
+    width: 100% !important;
+  }
+
+  .code-comparison > div {
+    width: 100% !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL WIDTH OVERRIDE
+   ========================================================= */
+
+/*
+   This is intentionally at the END.
+   It prevents any other .code-comparison rule
+   from making the After panel narrow.
+*/
+
+@media (min-width: 761px) {
+
+  .code-comparison {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .code-comparison > div {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  .code-comparison > div:first-child,
+  .code-comparison > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .code-comparison pre {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 }

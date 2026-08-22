@@ -316,11 +316,10 @@ def apply_review_fix(
             "message": "Current code was not provided.",
         }
 
-    if not suggested_code:
-        return {
-            "success": False,
-            "message": "Suggested code was not provided.",
-        }
+    # NOTE: suggested_code CAN legitimately be an empty
+    # string — that means "delete current_code entirely"
+    # (e.g. removing a stray comment or dead code). That is
+    # a valid, complete fix, not a missing value.
 
     span = find_code_span(
         source=code,

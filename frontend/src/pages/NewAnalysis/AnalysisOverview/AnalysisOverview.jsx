@@ -197,6 +197,72 @@ function AnalysisOverview() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [reducingComplexity, setReducingComplexity] = useState(false);
+
+  const [complexityResult, setComplexityResult] = useState(null);
+
+
+  const handleReduceComplexity = async () => {
+
+    try {
+
+      setReducingComplexity(true);
+      setComplexityResult(null);
+
+      const response = await fetch(
+        `${API_URL}/api/complexity/analysis/${analysisId}/reduce`,
+        {
+          method: "POST",
+        }
+      );
+
+      const result = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.detail ||
+          "AI could not reduce complexity."
+        );
+      }
+
+      setComplexityResult(result);
+
+      setData((prev) => {
+
+        if (!prev) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          analysis: {
+            ...prev.analysis,
+            score: result.score ?? prev.analysis?.score,
+          },
+        };
+
+      });
+
+    } catch (err) {
+
+      setComplexityResult({
+        success: false,
+        message:
+          err.message ||
+          "AI could not reduce complexity.",
+      });
+
+    } finally {
+
+      setReducingComplexity(false);
+
+    }
+
+  };
+
+
   useEffect(() => {
     const loadAnalysis = async () => {
       try {
@@ -551,6 +617,129 @@ function AnalysisOverview() {
                 </div>
 
                 <MiniLine type="blue" />
+
+              </div>
+
+
+              <div className="complexity-reduce-card">
+
+                <div className="complexity-reduce-text">
+                  <span>AI-Powered</span>
+                  <p>
+                    Let AI safely restructure your most
+                    complex files to lower this number —
+                    without changing what your code does.
+                  </p>
+                </div>
+
+                <button
+                  className="reduce-complexity-btn"
+                  disabled={reducingComplexity}
+                  onClick={handleReduceComplexity}
+                >
+
+                  {reducingComplexity ? (
+                    <>
+                      <span className="ai-fix-spinner" />
+                      Reducing Complexity...
+                    </>
+                  ) : (
+                    <>
+                      <Icon name="sparkle" size={16} />
+                      Reduce Complexity with AI
+                    </>
+                  )}
+
+                </button>
+
+                {complexityResult && (
+
+                  <div
+                    className={`complexity-result ${
+                      complexityResult.success === false
+                        ? "error"
+                        : ""
+                    }`}
+                  >
+
+                    {complexityResult.success === false ? (
+
+                      <p>
+                        {complexityResult.message ||
+                          "Something went wrong."}
+                      </p>
+
+                    ) : (
+
+                      <>
+
+                        <p>
+
+                          <strong>
+                            {complexityResult.fixed}
+                          </strong>
+                          {" "}of{" "}
+                          <strong>
+                            {complexityResult.total}
+                          </strong>
+                          {" "}file(s) safely refactored.
+                          New score: <strong>
+                            {complexityResult.score}
+                          </strong>
+
+                        </p>
+
+                        {Array.isArray(complexityResult.results) &&
+                          complexityResult.results.length > 0 && (
+
+                          <ul className="complexity-file-list">
+
+                            {complexityResult.results.map(
+                              (item, index) => (
+
+                                <li
+                                  key={index}
+                                  className={
+                                    item.success
+                                      ? "file-ok"
+                                      : "file-fail"
+                                  }
+                                >
+
+                                  <span className="file-path">
+                                    {item.file_path}
+                                  </span>
+
+                                  {item.success ? (
+
+                                    <span className="file-outcome">
+                                      ✓ {item.before} → {item.after}
+                                    </span>
+
+                                  ) : (
+
+                                    <span className="file-outcome">
+                                      ✕ {item.message}
+                                    </span>
+
+                                  )}
+
+                                </li>
+
+                              )
+                            )}
+
+                          </ul>
+
+                        )}
+
+                      </>
+
+                    )}
+
+                  </div>
+
+                )}
 
               </div>
 

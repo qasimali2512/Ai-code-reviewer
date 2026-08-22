@@ -652,9 +652,21 @@
   border: 1px solid rgba(24, 213, 223, 0.22);
 }
 
-/* VIEW DETAILS BUTTON */
+/* VIEW DETAILS BUTTON — REMOVED (was unused dead-end route) */
 
-.issue-view-btn {
+/* ISSUE CARD ACTIONS ROW */
+
+.issue-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* SOLVE WITH AI (per-issue) — real AI fix, edits the actual file */
+
+.issue-ai-fix-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -667,25 +679,178 @@
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  flex-shrink: 0;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.issue-view-btn:hover {
+.issue-ai-fix-btn:hover:not(:disabled) {
   background: #18D5DF;
   color: #0F172A;
-  border-color: #18D5DF;
   box-shadow: 0 4px 16px rgba(24, 213, 223, 0.35);
   transform: translateY(-1px);
 }
 
-.issue-view-btn svg {
-  transition: transform 0.2s ease;
+.issue-ai-fix-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.issue-view-btn:hover svg {
-  transform: translateX(3px);
+.ai-fix-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: ai-fix-spin 0.7s linear infinite;
+  display: inline-block;
 }
+
+@keyframes ai-fix-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.issue-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.issue-status-pill.resolved {
+  background: rgba(45, 212, 133, 0.12);
+  color: #2DD485;
+  border: 1px solid rgba(45, 212, 133, 0.3);
+}
+
+.issue-fix-error {
+  margin: 0 20px 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 92, 92, 0.1);
+  border: 1px solid rgba(255, 92, 92, 0.3);
+  color: #FF8A8A;
+  font-size: 12.5px;
+}
+
+/* STATUS TABS */
+
+.issues-status-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.status-tab {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(24, 213, 223, 0.2);
+  background: rgba(15, 23, 42, 0.5);
+  color: #A9BFCE;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-tab:hover {
+  border-color: rgba(24, 213, 223, 0.4);
+  color: #E4EEF3;
+}
+
+.status-tab.active {
+  background: #18D5DF;
+  color: #0F172A;
+  border-color: #18D5DF;
+}
+
+.issues-tabs-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.live-score-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(45, 212, 133, 0.1);
+  border: 1px solid rgba(45, 212, 133, 0.3);
+}
+
+.live-score-pill span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #A9BFCE;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.live-score-pill strong {
+  font-size: 16px;
+  color: #2DD485;
+  font-weight: 800;
+}
+
+.fix-all-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #18D5DF, #2DD485);
+  color: #0B1220;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fix-all-ai-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(24, 213, 223, 0.35);
+  transform: translateY(-1px);
+}
+
+.fix-all-ai-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.fix-all-summary {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(45, 212, 133, 0.08);
+  border: 1px solid rgba(45, 212, 133, 0.25);
+  color: #E4EEF3;
+  font-size: 13.5px;
+}
+
+.fix-all-summary p {
+  margin: 0;
+}
+
+.fix-all-summary.error {
+  background: rgba(255, 92, 92, 0.08);
+  border-color: rgba(255, 92, 92, 0.3);
+  color: #FF8A8A;
+}
+
 
 /* RECOMMENDATION BOX */
 
@@ -936,7 +1101,7 @@
     flex-direction: column;
   }
 
-  .issue-view-btn {
+  .issue-ai-fix-btn {
     width: 100%;
     justify-content: center;
   }

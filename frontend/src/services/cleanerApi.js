@@ -9,7 +9,7 @@ const API_BASE_URL =
 
 const cleanerApi = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 120000,
+  timeout: 300000,
 });
 
 

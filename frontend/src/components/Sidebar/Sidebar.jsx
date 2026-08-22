@@ -534,6 +534,14 @@ function Sidebar() {
         );
 
 
+      case "code-cleaner":
+
+        return (
+          pathname ===
+          "/code-cleaner"
+        );
+
+
       case "ai-review":
 
         return (
@@ -701,6 +709,13 @@ function Sidebar() {
       to: "/history",
       icon: "history",
       label: "History",
+    },
+
+    {
+      key: "code-cleaner",
+      to: "/code-cleaner",
+      icon: "code",
+      label: "Code Cleaner",
     },
 
     {

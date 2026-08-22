@@ -688,8 +688,15 @@ function AIReview() {
       // The re-analysis that just ran after applying this fix
       // returns the new, real score. Reflect it immediately so
       // the widget isn't stuck showing a stale/fake number.
-      if (typeof data.analysis?.score === "number") {
-        setCurrentScore(data.analysis.score);
+      const freshScore =
+        typeof data.score === "number"
+          ? data.score
+          : typeof data.analysis?.score === "number"
+          ? data.analysis.score
+          : null;
+
+      if (freshScore !== null) {
+        setCurrentScore(freshScore);
       }
 
       const effectiveUploadId =

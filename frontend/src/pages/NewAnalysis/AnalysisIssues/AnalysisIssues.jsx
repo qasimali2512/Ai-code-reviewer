@@ -135,13 +135,13 @@ const Icon = ({ name, size = 22 }) => {
    ISSUE CARD
 ========================================================= */
 
-function IssueCard({ issue }) {
-
-  const navigate = useNavigate();
-
+function IssueCard({ issue, onSolveWithAI, fixing, fixError }) {
 
   const severity =
     (issue.severity || "medium").toLowerCase();
+
+  const status =
+    (issue.status || "open").toLowerCase();
 
 
   const severityClass =
@@ -232,25 +232,55 @@ function IssueCard({ issue }) {
         </div>
 
 
-        <button
-          className="issue-view-btn"
-          onClick={() =>
-            navigate(
-              `/analysis/${issue.analysis_id || ""}/issues/${issue.id}`
-            )
-          }
-        >
+        <div className="issue-card-actions">
 
-          View Details
+          {status === "open" && (
 
-          <Icon
-            name="arrow"
-            size={17}
-          />
+            <button
+              className="issue-ai-fix-btn"
+              disabled={fixing}
+              onClick={() =>
+                onSolveWithAI(issue)
+              }
+            >
 
-        </button>
+              {fixing ? (
+                <>
+                  <span className="ai-fix-spinner" />
+                  Fixing with AI...
+                </>
+              ) : (
+                <>
+                  <Icon name="code" size={15} />
+                  Solve with AI
+                </>
+              )}
+
+            </button>
+
+          )}
+
+          {status === "resolved" && (
+
+            <span className="issue-status-pill resolved">
+              <Icon name="check" size={14} />
+              Fixed by AI
+            </span>
+
+          )}
+
+        </div>
 
       </div>
+
+
+      {fixError && (
+
+        <div className="issue-fix-error">
+          {fixError}
+        </div>
+
+      )}
 
 
       {issue.recommendation && (
@@ -312,6 +342,176 @@ function AnalysisIssues() {
 
   const [category, setCategory] = useState("all");
 
+  const [statusTab, setStatusTab] = useState("open");
+
+  const [fixingId, setFixingId] = useState(null);
+
+  const [fixErrors, setFixErrors] = useState({});
+
+  const [fixingAll, setFixingAll] = useState(false);
+
+  const [fixAllSummary, setFixAllSummary] = useState(null);
+
+  const [liveScore, setLiveScore] = useState(null);
+
+
+  const API_BASE =
+    import.meta.env.VITE_API_URL ||
+    "http://127.0.0.1:8000";
+
+
+  /* =====================================================
+     SOLVE ONE STATIC ISSUE WITH AI
+     Real fix: edits the actual file on disk, re-runs
+     analysis, updates the quality score, and persists
+     everything to the database.
+  ===================================================== */
+
+  const handleSolveWithAI = async (issue) => {
+
+    try {
+
+      setFixingId(issue.id);
+
+      setFixErrors((prev) => ({
+        ...prev,
+        [issue.id]: null,
+      }));
+
+      const response = await fetch(
+        `${API_BASE}/api/static-issues/${issue.id}/ai-fix`,
+        {
+          method: "POST",
+        }
+      );
+
+      const result = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.detail ||
+          "AI could not fix this issue."
+        );
+      }
+
+      setData((prev) => {
+
+        if (!prev) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          issues: (prev.issues || []).map((item) =>
+            item.id === issue.id
+              ? { ...item, status: "resolved" }
+              : item
+          ),
+        };
+
+      });
+
+      if (typeof result.score === "number") {
+        setLiveScore(result.score);
+      }
+
+    } catch (err) {
+
+      setFixErrors((prev) => ({
+        ...prev,
+        [issue.id]:
+          err.message ||
+          "AI could not fix this issue.",
+      }));
+
+    } finally {
+
+      setFixingId(null);
+
+    }
+
+  };
+
+
+  /* =====================================================
+     SOLVE ALL OPEN STATIC ISSUES WITH AI (Accept All)
+  ===================================================== */
+
+  const handleFixAllWithAI = async () => {
+
+    try {
+
+      setFixingAll(true);
+
+      setFixAllSummary(null);
+
+      const response = await fetch(
+        `${API_BASE}/api/static-issues/analysis/${analysisId}/ai-fix-all`,
+        {
+          method: "POST",
+        }
+      );
+
+      const result = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.detail ||
+          "AI could not fix these issues."
+        );
+      }
+
+      const failedIds = new Set(
+        (result.failures || []).map(
+          (item) => item.issue_id
+        )
+      );
+
+      setData((prev) => {
+
+        if (!prev) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          issues: (prev.issues || []).map((item) =>
+            item.status === "open" &&
+            !failedIds.has(item.id)
+              ? { ...item, status: "resolved" }
+              : item
+          ),
+        };
+
+      });
+
+      if (typeof result.score === "number") {
+        setLiveScore(result.score);
+      }
+
+      setFixAllSummary(result);
+
+    } catch (err) {
+
+      setFixAllSummary({
+        success: false,
+        message:
+          err.message ||
+          "AI could not fix these issues.",
+      });
+
+    } finally {
+
+      setFixingAll(false);
+
+    }
+
+  };
+
 
   /* =====================================================
      LOAD ISSUES
@@ -329,7 +529,7 @@ function AnalysisIssues() {
 
 
         const response = await fetch(
-          `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"}/api/analyses/${analysisId}/issues`
+          `${API_BASE}/api/analyses/${analysisId}/issues`
         );
 
 
@@ -347,6 +547,10 @@ function AnalysisIssues() {
 
 
         setData(result);
+
+        if (typeof result?.analysis?.score === "number") {
+          setLiveScore(result.analysis.score);
+        }
 
       } catch (err) {
 
@@ -384,6 +588,17 @@ function AnalysisIssues() {
   const filteredIssues = useMemo(() => {
 
     return issues.filter((issue) => {
+
+      const issueStatus =
+        (issue.status || "open").toLowerCase();
+
+      const matchesStatusTab =
+        statusTab === "all" ||
+        issueStatus === statusTab;
+
+      if (!matchesStatusTab) {
+        return false;
+      }
 
       const text =
         `${issue.message || ""}
@@ -423,7 +638,26 @@ function AnalysisIssues() {
     search,
     severity,
     category,
+    statusTab,
   ]);
+
+
+  /* =====================================================
+     STATUS TAB COUNTS
+  ===================================================== */
+
+  const statusCounts = useMemo(() => {
+
+    return {
+      open: issues.filter(
+        (i) => (i.status || "open").toLowerCase() === "open"
+      ).length,
+      resolved: issues.filter(
+        (i) => (i.status || "").toLowerCase() === "resolved"
+      ).length,
+    };
+
+  }, [issues]);
 
 
   /* =====================================================
@@ -432,29 +666,37 @@ function AnalysisIssues() {
 
   const stats = useMemo(() => {
 
+    // These header counters represent currently ACTIVE
+    // (open) problems — resolved/ignored issues have
+    // their own tab and shouldn't inflate these numbers.
+
+    const openIssues = issues.filter(
+      (i) => (i.status || "open").toLowerCase() === "open"
+    );
+
     return {
 
-      total: issues.length,
+      total: openIssues.length,
 
-      critical: issues.filter(
+      critical: openIssues.filter(
         i =>
           (i.severity || "")
             .toLowerCase() === "critical"
       ).length,
 
-      high: issues.filter(
+      high: openIssues.filter(
         i =>
           (i.severity || "")
             .toLowerCase() === "high"
       ).length,
 
-      medium: issues.filter(
+      medium: openIssues.filter(
         i =>
           (i.severity || "")
             .toLowerCase() === "medium"
       ).length,
 
-      low: issues.filter(
+      low: openIssues.filter(
         i =>
           (i.severity || "")
             .toLowerCase() === "low"
@@ -788,6 +1030,114 @@ function AnalysisIssues() {
 
 
         {/* =================================================
+            STATUS TABS + FIX ALL WITH AI
+        ================================================= */}
+
+        <section className="issues-status-tabs">
+
+          <button
+            className={`status-tab ${statusTab === "open" ? "active" : ""}`}
+            onClick={() => setStatusTab("open")}
+          >
+            Open ({statusCounts.open})
+          </button>
+
+          <button
+            className={`status-tab ${statusTab === "resolved" ? "active" : ""}`}
+            onClick={() => setStatusTab("resolved")}
+          >
+            Resolved ({statusCounts.resolved})
+          </button>
+
+          <button
+            className={`status-tab ${statusTab === "all" ? "active" : ""}`}
+            onClick={() => setStatusTab("all")}
+          >
+            All ({issues.length})
+          </button>
+
+
+          <div className="issues-tabs-right">
+
+            {liveScore !== null && (
+
+              <div className="live-score-pill">
+                <span>Quality Score</span>
+                <strong>{liveScore}</strong>
+              </div>
+
+            )}
+
+            <button
+              className="fix-all-ai-btn"
+              disabled={
+                fixingAll ||
+                statusCounts.open === 0
+              }
+              onClick={handleFixAllWithAI}
+            >
+
+              {fixingAll ? (
+                <>
+                  <span className="ai-fix-spinner" />
+                  Fixing All ({statusCounts.open})...
+                </>
+              ) : (
+                <>
+                  <Icon name="check" size={16} />
+                  Fix All with AI ({statusCounts.open})
+                </>
+              )}
+
+            </button>
+
+          </div>
+
+        </section>
+
+
+        {fixAllSummary && (
+
+          <section
+            className={`fix-all-summary ${
+              fixAllSummary.success === false ? "error" : ""
+            }`}
+          >
+
+            {fixAllSummary.success === false ? (
+
+              <p>
+                {fixAllSummary.message ||
+                  "Something went wrong while fixing issues."}
+              </p>
+
+            ) : (
+
+              <p>
+
+                <strong>{fixAllSummary.fixed}</strong>
+                {" "}of{" "}
+                <strong>{fixAllSummary.total}</strong>
+                {" "}issue(s) fixed by AI and saved to your
+                project.{" "}
+
+                {fixAllSummary.failed > 0 && (
+                  <>
+                    {fixAllSummary.failed} could not be
+                    fixed automatically.
+                  </>
+                )}
+
+              </p>
+
+            )}
+
+          </section>
+
+        )}
+
+
+        {/* =================================================
             FILTER BAR
         ================================================= */}
 
@@ -958,6 +1308,9 @@ function AnalysisIssues() {
                   ...issue,
                   analysis_id: analysisId,
                 }}
+                onSolveWithAI={handleSolveWithAI}
+                fixing={fixingId === issue.id}
+                fixError={fixErrors[issue.id]}
               />
 
             ))

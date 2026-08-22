@@ -3,7 +3,6 @@ import { useMemo, useRef, useState } from "react";
 import {
   FiArchive,
   FiCheckCircle,
-  FiCode,
   FiDownload,
   FiFileText,
   FiGithub,
@@ -17,25 +16,12 @@ import Sidebar from "../../components/Sidebar/Sidebar";
 
 import {
   cleanFile,
-  cleanText,
   downloadCleanedGithub,
   downloadCleanedZip,
   downloadBlob,
 } from "../../services/cleanerApi";
 
 import "./CodeCleaner.css";
-
-
-const LANGUAGES = [
-  ["python", "Python"],
-  ["javascript", "JavaScript"],
-  ["typescript", "TypeScript"],
-  ["html", "HTML"],
-  ["css", "CSS"],
-  ["json", "JSON"],
-  ["yaml", "YAML"],
-  ["markdown", "Markdown"],
-];
 
 
 function CodeCleaner() {
@@ -51,14 +37,11 @@ function CodeCleaner() {
   const [branch, setBranch] =
     useState("main");
 
-  const [language, setLanguage] =
-    useState("python");
-
-  const [code, setCode] =
-    useState("");
-
   const [file, setFile] =
     useState(null);
+
+  const [zipFileName, setZipFileName] =
+    useState("");
 
   const [result, setResult] =
     useState(null);
@@ -100,50 +83,6 @@ function CodeCleaner() {
     setResult(null);
     setError("");
     setMessage("");
-  };
-
-
-  const runTextClean = async () => {
-
-    resetResult();
-
-    if (!code.trim()) {
-
-      setError(
-        "Paste some code first."
-      );
-
-      return;
-    }
-
-    setBusy(true);
-
-    try {
-
-      const data = await cleanText(
-        code,
-        language
-      );
-
-      setResult(data);
-
-      setMessage(
-        data.changed
-          ? "Code cleaned successfully."
-          : "Code is already clean."
-      );
-
-    } catch (err) {
-
-      setError(
-        err?.message ||
-        "Code cleaning failed."
-      );
-
-    } finally {
-
-      setBusy(false);
-    }
   };
 
 
@@ -427,22 +366,6 @@ function CodeCleaner() {
 
               <button
                 className={
-                  mode === "text"
-                    ? "active"
-                    : ""
-                }
-                onClick={() => {
-                  setMode("text");
-                  resetResult();
-                }}
-              >
-                <FiCode />
-                Single Text
-              </button>
-
-
-              <button
-                className={
                   mode === "file"
                     ? "active"
                     : ""
@@ -542,9 +465,7 @@ function CodeCleaner() {
 
                   <strong>
                     {
-                      zipInput.current
-                        ?.files?.[0]
-                        ?.name ||
+                      zipFileName ||
                       "Choose a ZIP project"
                     }
                   </strong>
@@ -559,7 +480,11 @@ function CodeCleaner() {
                     ref={zipInput}
                     type="file"
                     accept=".zip"
-                    onChange={() => {
+                    onChange={(e) => {
+                      setZipFileName(
+                        e.target.files?.[0]?.name ||
+                        ""
+                      );
                       resetResult();
                     }}
                   />
@@ -583,79 +508,6 @@ function CodeCleaner() {
                   {busy
                     ? "Cleaning project..."
                     : "Clean & Download ZIP"
-                  }
-
-                </button>
-
-              </div>
-
-            )}
-
-
-            {mode === "text" && (
-
-              <div className="cleaner-form">
-
-                <div className="label-row">
-
-                  <label>
-                    Code
-                  </label>
-
-                  <select
-                    value={language}
-                    onChange={(e) =>
-                      setLanguage(
-                        e.target.value
-                      )
-                    }
-                  >
-
-                    {LANGUAGES.map(
-                      ([value, label]) => (
-                        <option
-                          key={value}
-                          value={value}
-                        >
-                          {label}
-                        </option>
-                      )
-                    )}
-
-                  </select>
-
-                </div>
-
-
-                <textarea
-                  className="code-editor"
-                  value={code}
-                  onChange={(e) =>
-                    setCode(
-                      e.target.value
-                    )
-                  }
-                  placeholder="Paste your code here..."
-                  spellCheck="false"
-                />
-
-
-                <button
-                  className="cleaner-primary"
-                  onClick={
-                    runTextClean
-                  }
-                  disabled={busy}
-                >
-
-                  {busy
-                    ? <FiLoader className="spin" />
-                    : <FiZap />
-                  }
-
-                  {busy
-                    ? "Cleaning code..."
-                    : "Clean Code"
                   }
 
                 </button>
@@ -810,6 +662,12 @@ function CodeCleaner() {
                     "Cleaned Code"
                   }
                 </h2>
+
+                {result.output?.summary && (
+                  <p className="result-changes-summary">
+                    {result.output.summary}
+                  </p>
+                )}
 
               </div>
 
