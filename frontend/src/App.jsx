@@ -8,6 +8,7 @@ import {
 
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
+import ServerWarmupBanner from "./components/ServerWarmupBanner";
 
 import History from "./pages/History/History";
 
@@ -384,6 +385,7 @@ function App() {
   return (
 
     <BrowserRouter>
+      <ServerWarmupBanner />
 
       <AppContent />
 
